@@ -1,0 +1,441 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #060630;
+    --bg-secondary: #174cdf;
+    --bg-card: #04244b;
+    --text-primary: #ffffff;
+    --text-secondary: rgb(199, 158, 23);
+    --accent-color: #2b51ce;
+    --playlist-hover: rgba(81, 162, 194, 0.459);
+    --playlist-active: rgba(4, 18, 46, 0.774);
+    --playlist-active-border: #0eaceb;
+    --progress-color: rgb(209, 181, 22);
+    --time-color: rgb(168, 130, 202);
+    --control-btn: #ffffff;
+    --control-color: rgb(247, 247, 252);
+    --btn-plays: blue;
+    --btn-hover: rgb(5, 106, 139);
+    --control-hover: rgb(67, 67, 173);
+    --play-color: rgb(250, 250, 248);
+    --playlist-item: rgb(108, 109, 187);
+    --playlist-item-bg: rgb(9, 54, 150);
+    --btn-suffle-on: #00e1ff;
+    --btn-suffle-off: #ffffff;
+    --btn-repeat: #ffffff;
+}
+
+body.light-theme {
+    --bg-primary: #2f6ee2;
+    --bg-secondary: #09628b;
+    --bg-card: #0799ee;
+    --text-primary: #030349;
+    --text-secondary: rgba(255, 255, 255, 0.884);
+    --accent-color: #2b51ce;
+    --playlist-hover: #01a2ff;
+    --playlist-active: #2b52d4;
+    --playlist-active-border: #06dbf7f5;
+    --progress-color: rgb(230, 197, 12);
+    --time-color: rgb(0, 0, 0);
+    --control-btn: #ffffff;
+    --control-color: rgb(248, 248, 252);
+    --btn-plays: rgb(20, 81, 212);
+    --btn-hover: rgb(0, 191, 255);
+    --control-hover: rgb(49, 49, 221);
+    --play-color: rgb(243, 242, 235);
+    --playlist-item: rgb(95, 66, 177);
+    --playlist-item-bg: rgb(76, 132, 177);
+    --btn-suffle-on: #1100ff;
+    --btn-suffle-off: #ffffff;
+    --btn-repeat: #ffffff;
+}
+
+body {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    font-family: Arial, sans-serif;
+}
+
+.player-container {
+    width: 340px;
+    min-width: 320px;
+    background-color: var(--bg-card);
+    border-radius: 0;
+    margin: 0;
+    position: relative;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.album-cover {
+    margin-left: 0;
+    width: 100%;
+    height: 300px;
+    border-radius: 10px;
+    object-fit: cover;
+    background-color: var(--bg-card);
+    transition: opacity 0.3s ease;
+}
+
+.album-cover.fade {
+    opacity: 0;
+}
+
+.song-info {
+    text-align: center;
+}
+
+.song-title {
+    color: var(--text-primary);
+    font-size: 18px;
+    margin: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.artist-name {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.progress-container {
+    width: 100%;
+}
+
+.progress-bar {
+    width: 100%;
+    margin: 6px;
+    accent-color: var(--progress-color);
+    cursor: pointer;
+}
+
+.time-display {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.current-time,
+.total-time {
+    font-size: 12px;
+    color: var(--time-color);
+}
+
+.controls {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.controls-button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--control-btn);
+    background: none;
+    color: var(--control-color);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.controls button:hover {
+    background: var(--control-hover);
+}
+
+.controls button:active {
+    transform: scale(0.93);
+}
+
+.btn-play {
+    width: 58px !important;
+    height: 58px !important;
+    background: var(--btn-plays) !important;
+    border: none;
+    margin: 10px;
+    font-size: 22px !important;
+    color: var(--play-color) !important;
+}
+
+.btn-play:hover {
+    background: var(--btn-hover) !important;
+    transform: scale(1.05);
+}
+
+.btn-play:active {
+    animation: pulse 0.2s ease;
+}
+
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.volume-label {
+    color: var(--text-primary);
+    font-size: 17px;
+}
+
+.volume-bar {
+    flex: 1;
+    margin: 8px;
+    accent-color: var(--accent-color);
+    cursor: pointer;
+}
+
+.playlist {
+    flex: 1;
+    width: 360px;
+    background-color: var(--bg-secondary);
+    margin: 0;
+    padding: 12px 8px;
+    max-height: 590px;
+    overflow-y: auto;
+    border-radius: 0;
+}
+
+.playlist-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    cursor: pointer;
+    margin: 6px;
+    border-radius: 8px;
+    background-color: var(--playlist-item-bg);
+    transition: background 0.2s;
+    opacity: 0;
+    animation: fadeSlideIn 0.3s ease forwards;
+}
+
+.playlist-item:hover {
+    background: var(--playlist-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.playlist-item.active {
+    background: var(--playlist-active);
+    border-left: 5px solid var(--playlist-active-border);
+    font-weight: bold;
+    color: var(--playlist-item);
+}
+
+.playlist-title {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+}
+
+.playlist-artist {
+    font-size: 1.0rem;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.btn-shuffle {
+    background: none;
+    border: none;
+    color: var(--btn-suffle-off);
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.btn-shuffle.active {
+    opacity: 1;
+    color: var(--btn-suffle-on);
+}
+
+.btn-repeat {
+    background: none;
+    border: none;
+    color: var(--btn-repeat);
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: opacity 0.7s;
+}
+
+.btn-theme {
+    background: none;
+    border: none;
+    color: var(--btn-repeat);
+    font-size: 1.4rem;
+    margin-top: 3px;
+    cursor: pointer;
+    opacity: 0.9;
+    transition: transform 0.3s;
+    line-height: 1;
+}
+
+.btn-theme:hover {
+    transform: rotate(30deg);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: row;
+    background-color: var(--bg-secondary);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    width: 700px;
+}
+
+.theme-row {
+    display: flex;
+    justify-content: flex-end;
+    margin: 4px;
+    top: 4px;
+    right: 4px;
+
+}
+
+/* TABLET - 601px to 900px */
+@media (max-width: 900px) {
+    .app-container {
+        width: 100%;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .player-container {
+        width: 290px;
+        min-width: 280px;
+        padding: 20px 14px;
+    }
+
+    .playlist {
+        width: auto;
+        flex: 1;
+    }
+}
+
+/* MOBILE - 600px and below*/
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .app-container {
+        flex-direction: column;
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    .player-container {
+        width: 100%;
+        min-width: unset;
+        padding: 20px 16px;
+    }
+
+    .album-cover {
+        height: 294px;
+    }
+
+    .playlist {
+        width: 100%;
+        max-height: 300px;
+        border-radius: 0 0 12px 12px;
+    }
+
+    .controls {
+        gap: 12px;
+    }
+
+    .controls-button {
+        width: 48px;
+        height: 48px;
+        font-size: 14px;
+    }
+
+    .btn-play {
+        width: 65px !important;
+        height: 65px !important;
+        font-size: 18px !important;
+    }
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.playlist-item {
+    animation: fadeSlideIn 0.3s ease forwards;
+}
+
+.playlist-item:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.playlist-item:nth-child(2) {
+    animation-delay: 0.10s;
+}
+
+.playlist-item:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.playlist-item:nth-child(4) {
+    animation-delay: 0.20s;
+}
+
+.playlist-item:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.playlist-item:nth-child(6) {
+    animation-delay: 0.30s;
+}
+
+.playlist-item:nth-child(7) {
+    animation-delay: 0.35s;
+}
+
+.playlist-item:nth-child(8) {
+    animation-delay: 0.40s;
+}

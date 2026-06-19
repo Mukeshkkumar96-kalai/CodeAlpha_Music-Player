@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Player</title>
+    <link rel="icon" href="data:.">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="player-container">
+            <!-- Theme -->
+            <div class="theme-row">
+                <button class="btn-theme">☀️</button>
+            </div>
+            <!-- Album Art -->
+            <img class="album-cover" src="" alt="Album Cover" />
+            <!-- Song Info -->
+            <div class="song-info">
+                <h2 class="song-title">Song title</h2>
+                <p class="artist-name">Artist Name</p>
+            </div>
+            <!--Progress Bar -->
+            <div class="progress-container">
+                <div class="time-display">
+                    <span class="current-time">0:00</span>
+                    <span class="total-time">0:00</span>
+                </div>
+                <input type="range" class="progress-bar" value="0" min="0" max="100" />
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="btn-shuffle">⇄</button>
+                <button class="btn-prev controls-button">&#9664;&#9664;</button>
+                <button class="btn-play controls-button">&#9654;</button>
+                <button class="btn-next controls-button">&#9654;&#9654;</button>
+                <button class="btn-repeat">↺</button>
+            </div>
+            <!-- Volume -->
+            <div class="volume-container">
+                <span class="volume-label">🔊</span>
+                <input type="range" id="volume" class="volume-bar" value="50" min="0" max="100" />
+            </div>
+        </div>
+        <div class="playlist" id="playlist"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
